@@ -32,7 +32,7 @@ public class Office extends BaseEntity {
     @JoinColumn(name = "company_id", nullable = false)
     private Company company;
 
-    @OneToMany(mappedBy = "office")
+    @OneToMany(mappedBy = "office", cascade = CascadeType.ALL)
     private Set<Employee> employees = new HashSet<>();
 
 }

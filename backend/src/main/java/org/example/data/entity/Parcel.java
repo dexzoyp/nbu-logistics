@@ -13,18 +13,6 @@ import java.math.BigDecimal;
 @Setter
 public class Parcel extends BaseEntity {
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "sender_id", nullable = false)
-    private Customer sender;
-
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "recipient_id", nullable = false)
-    private Customer recipient;
-
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "registered_by_id", nullable = false)
-    private Employee registeredBy;
-
     @Enumerated(EnumType.STRING)
     @Column(name = "pickup_type", nullable = false)
     private LocationType pickupType;
@@ -45,11 +33,23 @@ public class Parcel extends BaseEntity {
     @Column(name = "price", precision = 10, scale = 2, nullable = false)
     private BigDecimal price;
 
-    @Column(name = "registered_at", nullable = false)
-    private LocalDate registeredAt;
+    @Column(name = "registration_date", nullable = false)
+    private LocalDate registrationDate;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
     private ParcelStatus status;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "sender_id", nullable = false)
+    private Customer sender;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "recipient_id", nullable = false)
+    private Customer recipient;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "registrator_id", nullable = false)
+    private Employee registeredBy;
 
 }

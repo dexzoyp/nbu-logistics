@@ -21,4 +21,10 @@ public class MapperUtil {
                 .map(element -> getModelMapper().map(element, targetClass))
                 .collect(Collectors.toList());
     }
+
+    public <S, T> T map(S source, Class<T> targetClass) {
+        return getModelMapper().map(source, targetClass);
+    }
+
+
 }

@@ -1,5 +1,6 @@
 package org.example.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
@@ -12,7 +13,7 @@ import lombok.*;
 public class CompanyPartnerDTO {
 
     //private long id;
-
+    //@JsonProperty("partner_id")
     private long companyId;
 
     private String name;
